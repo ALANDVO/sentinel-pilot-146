@@ -86,3 +86,33 @@ async def seo_capabilities() -> JSONResponse:
             "sub_agents_count": 19
         }
     )
+
+@app.get("/seo/info")
+async def seo_info() -> JSONResponse:
+    """SEO info endpoint.
+    
+    Returns:
+        JSONResponse: Detailed service information including version, 
+        maintainer contact, and capability counts.
+    """
+    return JSONResponse(
+        status_code=200,
+        content={
+            "service": "sentinel-pilot-146",
+            "version": "0.1.0",
+            "maintainer": {
+                "name": "Alan Vo",
+                "website": "https://alanvo.net",
+                "x_profile": "https://x.com/alanvoasi"
+            },
+            "sub_skills_count": 26,
+            "sub_agents_count": 19,
+            "endpoints": [
+                "/",
+                "/health",
+                "/about",
+                "/seo/capabilities",
+                "/seo/info"
+            ]
+        }
+    )
