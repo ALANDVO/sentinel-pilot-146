@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
 ## 1.3.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
@@ -23,3 +27,10 @@ Partial code published for continued development. Known issues: STATUS.md.
 ## 1.0.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
+
+## [0.1.1] - 2026-12-12
+### Added
+- `/seo/skills` endpoint returning detailed sub-skill information
+  - 10 categories covering all 26 sub-skills across 19 sub-agents
+  - Each skill includes id, name, category, and description
+- `tests/test_seo_skills.py` with comprehensive endpoint test
