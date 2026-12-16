@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
 ## 1.4.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
@@ -34,3 +38,5 @@ Partial code published for continued development. Known issues: STATUS.md.
   - 10 categories covering all 26 sub-skills across 19 sub-agents
   - Each skill includes id, name, category, and description
 - `tests/test_seo_skills.py` with comprehensive endpoint test
+## 1.4.1 — work-in-progress checkpoint
+- Added VERSION constant to sentinel_pilot_146/api.py for consistent version management across all endpoints
