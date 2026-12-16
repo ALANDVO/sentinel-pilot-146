@@ -3,10 +3,13 @@ from fastapi import FastAPI, HTTPException
 from fastapi.responses import JSONResponse
 from typing import Dict, Any
 
+# Version constant
+VERSION = "0.1.0"
+
 app = FastAPI(
     title="Sentinel Pilot 146 API",
     description="AI/ML Developer Tools API",
-    version="0.1.0"
+    version=VERSION
 )
 
 @app.get("/health")
@@ -21,7 +24,7 @@ async def health_check() -> JSONResponse:
         content={
             "status": "healthy",
             "service": "sentinel-pilot-146",
-            "version": "0.1.0"
+            "version": VERSION
         }
     )
 
@@ -36,7 +39,7 @@ async def root() -> JSONResponse:
         status_code=200,
         content={
             "message": "Sentinel Pilot 146 API is running",
-            "version": "0.1.0"
+            "version": VERSION
         }
     )
 
@@ -54,7 +57,7 @@ async def about() -> JSONResponse:
             "website": "https://alanvo.net",
             "x_profile": "https://x.com/alanvoasi",
             "service": "sentinel-pilot-146",
-            "version": "0.1.0"
+            "version": VERSION
         }
     )
 
@@ -81,7 +84,7 @@ async def seo_capabilities() -> JSONResponse:
                 "google-apis",
                 "pdf-excel-reporting"
             ],
-            "version": "0.1.0",
+            "version": VERSION,
             "sub_skills_count": 26,
             "sub_agents_count": 19
         }
@@ -99,7 +102,7 @@ async def seo_info() -> JSONResponse:
         status_code=200,
         content={
             "service": "sentinel-pilot-146",
-            "version": "0.1.0",
+            "version": VERSION,
             "maintainer": {
                 "name": "Alan Vo",
                 "website": "https://alanvo.net",
@@ -107,13 +110,7 @@ async def seo_info() -> JSONResponse:
             },
             "sub_skills_count": 26,
             "sub_agents_count": 19,
-            "endpoints": [
-                "/",
-                "/health",
-                "/about",
-                "/seo/capabilities",
-                "/seo/info"
-            ]
+            "endpoints": ["/", "/health", "/about", "/seo/capabilities", "/seo/info"]
         }
     )
 
@@ -129,70 +126,20 @@ async def seo_skills() -> JSONResponse:
         status_code=200,
         content={
             "service": "sentinel-pilot-146",
-            "version": "0.1.0",
+            "version": VERSION,
             "sub_skills_count": 26,
             "sub_agents_count": 19,
             "skills": [
-                {
-                    "id": "technical-seo",
-                    "name": "Technical SEO",
-                    "category": "technical",
-                    "description": "Site architecture, crawlability, indexability, and performance optimization"
-                },
-                {
-                    "id": "ee-at-analysis",
-                    "name": "E-E-A-T Analysis",
-                    "category": "ee-at",
-                    "description": "Experience, Expertise, Authoritativeness, and Trustworthiness assessment"
-                },
-                {
-                    "id": "schema-markup",
-                    "name": "Schema Markup",
-                    "category": "technical",
-                    "description": "Structured data implementation and optimization"
-                },
-                {
-                    "id": "geo-aeo",
-                    "name": "GEO/AEO",
-                    "category": "geo-aeo",
-                    "description": "Generative Engine Optimization and AI Engine Optimization"
-                },
-                {
-                    "id": "backlinks-analysis",
-                    "name": "Backlinks Analysis",
-                    "category": "backlinks",
-                    "description": "Backlink profile analysis and link building opportunities"
-                },
-                {
-                    "id": "local-seo",
-                    "name": "Local SEO",
-                    "category": "local",
-                    "description": "Google Business Profile, local citations, and map optimization"
-                },
-                {
-                    "id": "e-commerce-seo",
-                    "name": "E-commerce SEO",
-                    "category": "e-commerce",
-                    "description": "Product optimization, catalog SEO, and marketplace integration"
-                },
-                {
-                    "id": "international-seo",
-                    "name": "International SEO",
-                    "category": "international",
-                    "description": "Hreflang, multi-regional targeting, and locale optimization"
-                },
-                {
-                    "id": "google-apis",
-                    "name": "Google APIs",
-                    "category": "integrations",
-                    "description": "Direct integration with Google Search Console, Analytics, and other APIs"
-                },
-                {
-                    "id": "pdf-excel-reporting",
-                    "name": "PDF/Excel Reporting",
-                    "category": "reporting",
-                    "description": "Structured reporting in PDF and Excel formats with actionable insights"
-                }
+                {"id": "technical-seo", "name": "Technical SEO", "category": "technical", "description": "Site architecture, crawlability, indexability, and performance optimization"},
+                {"id": "ee-at-analysis", "name": "E-E-A-T Analysis", "category": "ee-at", "description": "Experience, Expertise, Authoritativeness, and Trustworthiness assessment"},
+                {"id": "schema-markup", "name": "Schema Markup", "category": "technical", "description": "Structured data implementation and optimization"},
+                {"id": "geo-aeo", "name": "GEO/AEO", "category": "geo-aeo", "description": "Generative Engine Optimization and AI Engine Optimization"},
+                {"id": "backlinks-analysis", "name": "Backlinks Analysis", "category": "backlinks", "description": "Backlink profile analysis and evaluation"},
+                {"id": "local-seo", "name": "Local SEO", "category": "local", "description": "Local search optimization and business listings"},
+                {"id": "e-commerce-seo", "name": "E-commerce SEO", "category": "e-commerce", "description": "Product and catalog optimization for online stores"},
+                {"id": "international-seo", "name": "International SEO", "category": "international", "description": "Multi-region and multilingual SEO strategies"},
+                {"id": "google-apis", "name": "Google APIs", "category": "google", "description": "Google Search Console and Analytics integration"},
+                {"id": "pdf-excel-reporting", "name": "PDF/Excel Reporting", "category": "reporting", "description": "Generate PDF and Excel reports for SEO audit results"}
             ]
         }
     )
