@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.6.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
+## 1.5.1 — work-in-progress checkpoint
+
+- Added `/seo/status` API endpoint returning runtime status including uptime, request count, and service version
+- All 8 tests pass (7 existing + 1 new status check)
+
 ## 1.5.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
