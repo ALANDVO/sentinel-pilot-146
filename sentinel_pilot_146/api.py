@@ -2,9 +2,14 @@
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import JSONResponse
 from typing import Dict, Any
+import time
 
 # Version constant
 VERSION = "0.1.0"
+
+# Runtime tracking
+_start_time = time.time()
+_request_count = 0
 
 app = FastAPI(
     title="Sentinel Pilot 146 API",
@@ -27,6 +32,8 @@ async def health_check() -> JSONResponse:
             "version": VERSION
         }
     )
+
+
 
 @app.get("/")
 async def root() -> JSONResponse:
@@ -111,6 +118,26 @@ async def seo_info() -> JSONResponse:
             "sub_skills_count": 26,
             "sub_agents_count": 19,
             "endpoints": ["/", "/health", "/about", "/seo/capabilities", "/seo/info"]
+        }
+    )
+
+@app.get("/seo/status")
+async def seo_status() -> JSONResponse:
+    """SEO status endpoint.
+    
+    Returns:
+        JSONResponse: Runtime status including uptime, request count, and service version.
+    """
+    global _request_count
+    _request_count += 1
+    uptime = time.time() - _start_time
+    return JSONResponse(
+        status_code=200,
+        content={
+            "service": "sentinel-pilot-146",
+            "version": VERSION,
+            "uptime_seconds": round(uptime, 2),
+            "total_requests": _request_count
         }
     )
 
