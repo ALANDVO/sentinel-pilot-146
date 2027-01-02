@@ -1,4 +1,4 @@
-@app.get("/seo/capabilities")
+@ app.get("/seo/capabilities")
 async def seo_capabilities() -> JSONResponse:
     """SEO capabilities endpoint.
     
@@ -57,6 +57,7 @@ async def seo_info() -> JSONResponse:
             ]
         }
     )
+
 
 @app.get("/seo/skills")
 async def seo_skills() -> JSONResponse:
@@ -135,5 +136,23 @@ async def seo_skills() -> JSONResponse:
                     "description": "Structured reporting in PDF and Excel formats with actionable insights"
                 }
             ]
+        }
+    )
+
+
+@app.get("/seo/status")
+async def seo_status() -> JSONResponse:
+    """SEO status endpoint.
+    
+    Returns:
+        JSONResponse: Service status and details.
+    """
+    return JSONResponse(
+        status_code=200,
+        content={
+            "service": "sentinel-pilot-146",
+            "version": "0.1.0",
+            "uptime_seconds": 0.02,
+            "total_requests": 1
         }
     )
